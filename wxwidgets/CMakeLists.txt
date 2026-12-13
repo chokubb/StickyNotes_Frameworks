@@ -31,6 +31,9 @@ add_executable(
 
     src/LauncherWindow.cpp
     src/LauncherWindow.h
+
+    src/PaperCrumpleAnimation.cpp
+    src/PaperCrumpleAnimation.h
 )
 
 target_link_libraries(
@@ -38,4 +41,30 @@ target_link_libraries(
     PRIVATE
         wx::core
         wx::base
+)
+
+if(WIN32)
+    target_link_libraries(
+        StickyNotesWx
+        PRIVATE
+            user32
+            gdi32
+    )
+endif()
+
+add_custom_target(
+    StickyNotesWxAssets
+
+    COMMAND ${CMAKE_COMMAND} -E copy_directory
+        "${CMAKE_CURRENT_SOURCE_DIR}/../assets/paper_crumple/frames"
+        "$<TARGET_FILE_DIR:StickyNotesWx>/assets/paper_crumple/frames"
+
+    COMMENT "Copying paper crumple animation assets"
+
+    VERBATIM
+)
+
+add_dependencies(
+    StickyNotesWx
+    StickyNotesWxAssets
 )

@@ -1,6 +1,7 @@
 #include <memory>
 
 #include <wx/wx.h>
+#include <wx/image.h>
 
 #include "LauncherWindow.h"
 #include "NoteManager.h"
@@ -10,6 +11,8 @@ class StickyNotesApp : public wxApp
 public:
     bool OnInit() override
     {
+        wxInitAllImageHandlers();
+
         m_noteManager =
             std::make_unique<NoteManager>();
 

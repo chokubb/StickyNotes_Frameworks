@@ -1,5 +1,5 @@
 #include "StickyNote.h"
-
+#include "PaperCrumpleAnimation.h"
 #include <algorithm>
 
 #include <wx/font.h>
@@ -331,9 +331,16 @@ void StickyNote::onCloseClicked(
     wxMouseEvent&
 )
 {
+    PaperCrumpleAnimation::play(
+        wxRect(
+            GetPosition(),
+            GetSize()
+        ),
+        m_backgroundColor
+    );
+
     Close();
 }
-
 void StickyNote::onSize(
     wxSizeEvent& event
 )

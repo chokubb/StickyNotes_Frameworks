@@ -22,8 +22,7 @@ LauncherWindow::LauncherWindow(
 
     setWindowFlags(
         Qt::Tool |
-        Qt::FramelessWindowHint |
-        Qt::WindowStaysOnTopHint
+        Qt::FramelessWindowHint
     );
 
     setAttribute(Qt::WA_TranslucentBackground);

@@ -2,6 +2,8 @@
 #include "StickyNote.h"
 
 #include <QCursor>
+#include <QGuiApplication>
+#include <QScreen>
 #include <QRandomGenerator>
 #include <QSettings>
 
@@ -15,14 +17,79 @@ NoteManager::NoteManager(QObject* parent)
 void NoteManager::createNote()
 {
     const QPoint cursorPosition = QCursor::pos();
+
     const int offset = (m_noteCounter % 6) * 24;
 
-    createNoteAt(
-        QPoint(
-            cursorPosition.x() + 20 + offset,
-            cursorPosition.y() + 20 + offset
-        )
-    );
+    constexpr int noteWidth = 320;
+    constexpr int noteHeight = 320;
+    constexpr int margin = 20;
+
+    QScreen* screen =
+        QGuiApplication::screenAt(cursorPosition);
+
+    if (screen == nullptr)
+    {
+        screen = QGuiApplication::primaryScreen();
+    }
+
+    if (screen == nullptr)
+    {
+        return;
+    }
+
+    const QRect area =
+        screen->availableGeometry();
+
+    int x =
+        cursorPosition.x() + margin + offset;
+
+    int y =
+        cursorPosition.y() + margin + offset;
+
+    const int areaRight =
+        area.left() + area.width();
+
+    const int areaBottom =
+        area.top() + area.height();
+
+    // Place the note to the left if there
+    // is not enough space on the right.
+    if (x + noteWidth > areaRight)
+    {
+        x =
+            cursorPosition.x()
+            - noteWidth
+            - margin
+            - offset;
+    }
+
+    // Place the note above if there
+    // is not enough space below.
+    if (y + noteHeight > areaBottom)
+    {
+        y =
+            cursorPosition.y()
+            - noteHeight
+            - margin
+            - offset;
+    }
+
+    const int maxX =
+        std::max(
+            area.left(),
+            areaRight - noteWidth
+        );
+
+    const int maxY =
+        std::max(
+            area.top(),
+            areaBottom - noteHeight
+        );
+
+    x = std::clamp(x, area.left(), maxX);
+    y = std::clamp(y, area.top(), maxY);
+
+    createNoteAt(QPoint(x, y));
 }
 
 StickyNote* NoteManager::createNoteAt(const QPoint& position)

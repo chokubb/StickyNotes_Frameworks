@@ -1,0 +1,1 @@
+16 grayscale RGBA frames, 256 x 256 each. Sprite sheet: 4 x 4, row-major, 1024 x 1024. Multiply grayscale RGB by the note color; preserve alpha. Suggested playback: 30 fps (about 0.53 seconds).

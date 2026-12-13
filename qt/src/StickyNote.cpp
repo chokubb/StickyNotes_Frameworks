@@ -1,5 +1,5 @@
 #include "StickyNote.h"
-
+#include "PaperCrumpleAnimation.h"
 #include <QMouseEvent>
 #include <QPlainTextEdit>
 #include <QPushButton>
@@ -27,7 +27,15 @@ StickyNote::StickyNote(QWidget* parent)
         m_closeButton,
         &QPushButton::clicked,
         this,
-        &QWidget::close
+        [this]()
+        {
+            PaperCrumpleAnimation::play(
+                frameGeometry(),
+                m_backgroundColor
+            );
+
+            close();
+        }
     );
 
     setAttribute(Qt::WA_DeleteOnClose);

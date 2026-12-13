@@ -1,5 +1,6 @@
 #include "StickyNote.h"
 #include "PaperCrumpleAnimation.h"
+#include "SoundEffects.h"
 #include <algorithm>
 
 #include <wx/font.h>
@@ -338,6 +339,8 @@ void StickyNote::onCloseClicked(
         ),
         m_backgroundColor
     );
+
+    SoundEffects::playCrumple();
 
     Close();
 }

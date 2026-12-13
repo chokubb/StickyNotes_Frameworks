@@ -7,6 +7,8 @@ set(wxBUILD_DEMOS OFF CACHE BOOL "" FORCE)
 set(wxBUILD_BENCHMARKS OFF CACHE BOOL "" FORCE)
 set(wxBUILD_INSTALL OFF CACHE BOOL "" FORCE)
 
+set(wxUSE_SOUND ON CACHE BOOL "" FORCE)
+
 FetchContent_Declare(
     wxwidgets_source
     URL
@@ -34,6 +36,8 @@ add_executable(
 
     src/PaperCrumpleAnimation.cpp
     src/PaperCrumpleAnimation.h
+
+    src/SoundEffects.h
 )
 
 target_link_libraries(
@@ -49,6 +53,7 @@ if(WIN32)
         PRIVATE
             user32
             gdi32
+            winmm
     )
 endif()
 
@@ -59,7 +64,11 @@ add_custom_target(
         "${CMAKE_CURRENT_SOURCE_DIR}/../assets/paper_crumple/frames"
         "$<TARGET_FILE_DIR:StickyNotesWx>/assets/paper_crumple/frames"
 
-    COMMENT "Copying paper crumple animation assets"
+    COMMAND ${CMAKE_COMMAND} -E copy_directory
+        "${CMAKE_CURRENT_SOURCE_DIR}/../assets/sounds"
+        "$<TARGET_FILE_DIR:StickyNotesWx>/assets/sounds"
+
+    COMMENT "Copying graphical and audio assets"
 
     VERBATIM
 )

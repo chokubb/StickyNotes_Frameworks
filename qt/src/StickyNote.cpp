@@ -1,5 +1,7 @@
 #include "StickyNote.h"
 #include "PaperCrumpleAnimation.h"
+#include "SoundEffects.h"
+
 #include <QMouseEvent>
 #include <QPlainTextEdit>
 #include <QPushButton>
@@ -33,6 +35,8 @@ StickyNote::StickyNote(QWidget* parent)
                 frameGeometry(),
                 m_backgroundColor
             );
+
+            SoundEffects::playCrumple();
 
             close();
         }

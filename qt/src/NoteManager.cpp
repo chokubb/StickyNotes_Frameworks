@@ -1,5 +1,6 @@
 #include "NoteManager.h"
 #include "StickyNote.h"
+#include "SoundEffects.h"
 
 #include <QCursor>
 #include <QGuiApplication>
@@ -92,7 +93,9 @@ void NoteManager::createNote()
     createNoteAt(QPoint(x, y));
 }
 
-StickyNote* NoteManager::createNoteAt(const QPoint& position)
+StickyNote* NoteManager::createNoteAt(
+    const QPoint& position
+)
 {
     removeDeletedNotes();
 
@@ -114,9 +117,10 @@ StickyNote* NoteManager::createNoteAt(const QPoint& position)
 
     ++m_noteCounter;
 
+    SoundEffects::playPeel();
+
     return note;
 }
-
 void NoteManager::saveNotes()
 {
     removeDeletedNotes();

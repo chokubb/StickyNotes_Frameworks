@@ -1,4 +1,4 @@
-find_package(Qt6 REQUIRED COMPONENTS Widgets)
+find_package(Qt6 REQUIRED COMPONENTS Widgets Multimedia)
 
 qt_standard_project_setup()
 
@@ -16,6 +16,8 @@ qt_add_executable(StickyNotesQt
 
     src/PaperCrumpleAnimation.cpp
     src/PaperCrumpleAnimation.h
+
+    src/SoundEffects.h
 )
 
 set(PAPER_CRUMPLE_FRAME_DIR
@@ -43,9 +45,23 @@ qt_add_resources(StickyNotesQt
     FILES ${PAPER_CRUMPLE_FRAMES}
 )
 
+set(SOUND_ASSET_DIR
+    "${CMAKE_CURRENT_SOURCE_DIR}/../assets/sounds"
+)
+
+qt_add_resources(StickyNotesQt
+    "sounds"
+    PREFIX "/sounds"
+    BASE "${SOUND_ASSET_DIR}"
+    FILES
+        "${SOUND_ASSET_DIR}/peel.wav"
+        "${SOUND_ASSET_DIR}/crumple.wav"
+)
+
 target_link_libraries(StickyNotesQt
     PRIVATE
         Qt6::Widgets
+        Qt6::Multimedia
 )
 
 set_target_properties(StickyNotesQt PROPERTIES

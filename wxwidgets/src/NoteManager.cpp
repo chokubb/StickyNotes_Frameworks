@@ -1,6 +1,6 @@
 #include "NoteManager.h"
 #include "StickyNote.h"
-
+#include "SoundEffects.h"
 #include <algorithm>
 #include <cmath>
 #include <random>
@@ -116,7 +116,7 @@ StickyNote* NoteManager::createNoteAt(
     const auto palette =
         generatePalette();
 
-    return createNoteAt(
+    auto* note = createNoteAt(
         position,
         wxSize(
             StickyNote::DefaultWidth,
@@ -126,6 +126,10 @@ StickyNote* NoteManager::createNoteAt(
         palette.first,
         palette.second
     );
+
+    SoundEffects::playPeel();
+
+    return note;
 }
 
 StickyNote* NoteManager::createNoteAt(

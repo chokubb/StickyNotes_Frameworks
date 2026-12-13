@@ -3,6 +3,7 @@
 
 #include "LauncherWindow.h"
 #include "NoteManager.h"
+#include "SoundEffects.h"
 
 int main(int argc, char* argv[])
 {
@@ -16,6 +17,8 @@ int main(int argc, char* argv[])
     QCoreApplication::setApplicationName(
         "StickyNotesQt"
     );
+
+    SoundEffects::initialize();
 
     NoteManager noteManager;
 
